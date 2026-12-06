@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>消失的景點猜猜看｜看老照片，猜這是台灣的哪裡</title>
+<meta name="description" content="台灣已經消失的景點：看三張老照片猜地點，猜不到有提示和三選一，公布答案後看一段當年的影像。">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@700;900&family=Noto+Sans+TC:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#f2eadb;--card:#fffdf7;--ink:#33261b;--ink2:#6b5a4a;--red:#a8452f;--gold:#c9952b;--teal:#2c6468;--line:#d8c9ae}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden;background:#d9cdb6;font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;color:var(--ink)}
+#stage{position:absolute;left:50%;top:50%;width:1600px;height:900px;transform-origin:0 0;overflow:hidden;background:var(--paper);
+ background-image:linear-gradient(rgba(51,38,27,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(51,38,27,.035) 1px,transparent 1px);background-size:40px 40px}
+.serif{font-family:"Noto Serif TC","Songti TC",serif}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+.view{position:absolute;inset:0;display:none}.view.on{display:block}
+.btn{height:76px;padding:0 34px;border-radius:12px;font-size:32px;font-weight:900;background:var(--card);border:3px solid var(--ink);box-shadow:4px 5px 0 var(--ink);transition:transform .08s}
+.btn:active{transform:translate(3px,4px);box-shadow:1px 1px 0 var(--ink)}
+.btn.pri{background:var(--teal);color:#fff}
+.btn.gold{background:var(--gold)}
+.btn.sm{height:60px;font-size:26px;padding:0 22px}
+/* 首頁 */
+#home .ttl{position:absolute;left:70px;top:56px;width:680px}
+#home .kick{display:inline-block;border:3px solid var(--ink);font-size:26px;font-weight:900;padding:6px 18px;letter-spacing:6px;background:var(--gold)}
+#home h1{font-size:112px;line-height:1.1;font-weight:900;margin-top:20px;letter-spacing:2px}
+#home h1 em{font-style:normal;color:var(--red)}
+#home .sub{font-size:34px;font-weight:700;color:var(--ink2);margin-top:18px;line-height:1.45}
+.how{position:absolute;left:70px;top:520px;width:680px;display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.how div{display:flex;align-items:center;gap:16px;background:var(--card);border:2.5px solid var(--ink);padding:14px 16px;font-size:27px;font-weight:700;line-height:1.25}
+.how b{flex:0 0 50px;height:50px;background:var(--ink);color:var(--paper);display:grid;place-items:center;font-size:28px}
+.hbtn{position:absolute;left:70px;top:756px;display:flex;gap:18px;align-items:center}
+#grid{position:absolute;left:800px;top:60px;width:740px;display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.tile{height:150px;background:var(--card);border:3px solid var(--ink);box-shadow:4px 5px 0 var(--ink);position:relative;overflow:hidden;font-size:60px;font-weight:900;font-family:"Noto Serif TC",serif}
+.tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:sepia(.5)}
+.tile span{position:absolute;left:0;top:0;background:var(--ink);color:var(--paper);font-size:26px;padding:2px 12px;font-family:"Noto Sans TC",sans-serif}
+.tile small{position:absolute;left:0;right:0;bottom:0;background:rgba(51,38,27,.82);color:#fff;font-size:22px;font-family:"Noto Sans TC",sans-serif;font-weight:700;padding:5px 4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tile.q{background:repeating-linear-gradient(-45deg,#e9dfca,#e9dfca 14px,#f4ecdb 14px,#f4ecdb 28px);color:rgba(51,38,27,.35)}
+#home .foot{position:absolute;left:800px;width:740px;bottom:44px;font-size:21px;color:var(--ink2);line-height:1.5;font-weight:500}
+#home .foot a{color:var(--red);font-weight:700;cursor:pointer;text-decoration:underline}
+/* 題目 */
+#bar{position:absolute;left:40px;right:40px;top:28px;height:70px;display:flex;align-items:center;gap:20px}
+#no{font-size:44px;font-weight:900}#no span{color:var(--red)}
+#chips{margin-left:auto;display:flex;gap:10px}
+.chip{height:50px;padding:0 20px;border:2.5px solid var(--ink);font-size:24px;font-weight:700;display:flex;align-items:center;background:var(--card);opacity:.4}
+.chip.on{opacity:1}.chip.now{background:var(--ink);color:var(--paper);opacity:1}
+#pics{position:absolute;left:44px;right:44px;top:112px;height:486px;display:flex;gap:26px;justify-content:center}
+.pic{flex:1;max-width:740px;position:relative;background:#fff;padding:14px 14px 14px;box-shadow:5px 7px 0 rgba(51,38,27,.85);border:2px solid var(--ink);cursor:zoom-in}
+.pic:nth-child(1){transform:rotate(-1.2deg)}.pic:nth-child(2){transform:rotate(.8deg)}.pic:nth-child(3){transform:rotate(-.6deg)}
+.pic img{width:100%;height:100%;object-fit:cover;display:block;background:#ddd}
+.pic i{position:absolute;left:22px;top:22px;width:46px;height:46px;background:var(--ink);color:#fff;font-style:normal;font-weight:900;font-size:26px;display:grid;place-items:center}
+.pic:before{content:"";position:absolute;left:50%;top:-16px;width:120px;height:32px;margin-left:-60px;background:rgba(201,149,43,.55);transform:rotate(-2deg);z-index:2}
+#hint{position:absolute;left:44px;right:44px;top:622px;height:122px;background:var(--card);border:3px solid var(--ink);box-shadow:5px 6px 0 rgba(51,38,27,.85);display:flex;align-items:center;gap:22px;padding:0 28px;cursor:zoom-in;overflow:hidden}
+#hint .lb{flex:0 0 auto;font-size:28px;font-weight:900;color:#fff;background:var(--red);padding:6px 16px;letter-spacing:4px}
+#hint .tx{flex:1;min-width:0;height:108px;display:flex;align-items:center;font-size:44px;font-weight:700;line-height:1.25;overflow:hidden}
+#hint.wait{cursor:default;background:repeating-linear-gradient(-45deg,#e9dfca,#e9dfca 16px,#f4ecdb 16px,#f4ecdb 32px)}
+#hint.wait .tx{color:rgba(51,38,27,.35);font-size:40px}
+#foot{position:absolute;left:44px;right:44px;top:770px;height:100px;display:flex;align-items:center;gap:16px}
+#opts{flex:1;display:flex;gap:14px;min-width:0}
+.opt{flex:1;min-width:0;height:92px;background:var(--card);border:3px solid var(--ink);box-shadow:4px 5px 0 var(--ink);font-size:36px;font-weight:900;display:flex;align-items:center;gap:12px;padding:0 16px;white-space:nowrap;overflow:hidden}
+.opt b{flex:0 0 52px;height:52px;background:var(--ink);color:var(--paper);display:grid;place-items:center;font-size:30px}
+.opt span{overflow:hidden;text-overflow:ellipsis}
+.opt.sel{background:var(--gold)}
+#tip{flex:1;font-size:32px;font-weight:700;color:var(--ink2);text-align:center}
+/* 答案 */
+#ans{position:absolute;left:0;right:0;top:104px;bottom:0;display:none}
+#play.rev #ans{display:block}#play.rev #pics,#play.rev #hint,#play.rev #foot{display:none}
+#tv{position:absolute;left:44px;top:10px;width:1010px;height:568px;background:#111;border:4px solid var(--ink);overflow:hidden;box-shadow:6px 7px 0 rgba(51,38,27,.85)}
+#vid,#vid iframe{width:100%;height:100%;display:block}
+#msg{position:absolute;left:0;right:0;bottom:0;background:rgba(168,69,47,.95);color:#fff;font-size:26px;font-weight:700;padding:10px;text-align:center;display:none}
+#vsrc{position:absolute;left:44px;top:590px;width:1010px;font-size:21px;color:var(--ink2);font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#side{position:absolute;left:1084px;top:6px;width:472px;height:660px;display:flex;flex-direction:column;gap:12px}
+#seal{align-self:flex-start;border:4px solid var(--red);color:var(--red);font-size:28px;font-weight:900;letter-spacing:3px;padding:4px 16px;transform:rotate(-3deg);background:rgba(255,253,247,.7)}
+#song{height:150px;flex:0 0 150px;display:flex;align-items:center;font-size:96px;font-weight:900;line-height:1.08;font-family:"Noto Serif TC",serif;overflow:hidden}
+#ver{font-size:28px;font-weight:700;color:var(--teal)}
+#res{font-size:28px;font-weight:900;color:var(--red);min-height:8px}
+.box{background:var(--card);border:3px solid var(--ink);padding:12px 18px;display:flex;flex-direction:column;cursor:zoom-in;min-height:0}
+.box small{font-size:22px;font-weight:900;color:var(--red);letter-spacing:3px}
+.box div{flex:1;min-height:0;overflow:hidden;display:flex;align-items:center;font-size:32px;font-weight:700;line-height:1.35}
+#fact{flex:1.5}#talk{flex:1}
+#abtn{position:absolute;left:44px;right:44px;top:680px;display:flex;gap:14px;align-items:center}
+#abtn .sp{flex:1}#stv{font-size:22px;font-weight:700;color:var(--ink2);min-width:92px;text-align:center}#abtn .btn{padding:0 20px}
+#stage.big #tv{left:0;top:-104px;width:1600px;height:900px;border:0;z-index:50}
+#small{position:absolute;right:30px;top:24px;z-index:60;display:none}#stage.big #small{display:block}
+/* 放大 */
+#zoom{position:absolute;inset:0;background:rgba(30,22,15,.9);display:none;z-index:80;cursor:zoom-out;place-items:center}
+#zoom.on{display:grid}
+#zoom img{max-height:800px;max-width:1500px;min-height:560px;object-fit:contain;background:#fff;border:10px solid #fff;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+#zt{width:1400px;height:640px;background:var(--card);border:5px solid var(--ink);padding:50px 70px;display:flex;align-items:center;font-size:96px;line-height:1.35;font-weight:700;overflow:hidden}
+#zoom .x{position:absolute;right:40px;top:30px;color:#fff;font-size:30px;font-weight:700}
+#zn{position:absolute;left:0;right:0;bottom:14px;text-align:center;color:#fff;font-size:28px;font-weight:700}
+/* 出處 */
+#cred{padding:60px 70px;overflow:auto}
+#cred h2{font-size:54px;font-weight:900;margin-bottom:10px}
+#cred p{font-size:24px;line-height:1.6;color:var(--ink2);margin-bottom:14px}
+#cl{columns:3;column-gap:30px;font-size:17px;line-height:1.5}
+#cl div{break-inside:avoid;margin-bottom:6px}#cl a{color:var(--ink)}
+#cred .btn{position:absolute;right:60px;top:50px}
+</style></head><body>
+<div id="stage">
+ <section id="home" class="view on">
+  <div class="ttl"><span class="kick">老照片・猜地點・看影像</span>
+   <h1 class="serif">消失的景點<br><em>猜猜看</em></h1>
+   <div class="sub">這些地方，現在已經看不到了。<br>看老照片，猜猜這是哪裡？</div></div>
+  <div class="how"><div><b>1</b>看三張老照片</div><div><b>2</b>猜不到給提示</div><div><b>3</b>再給三個選項</div><div><b>4</b>看當年的影像</div></div>
+  <div class="hbtn"><button class="btn pri" id="bGo">▶ 開始</button><button class="btn sm" id="bReset">重新計算</button></div>
+  <div id="grid"></div>
+  <div class="foot">點任何一格可以直接跳到那一題。操作：空白鍵或 → 下一步、← 上一步、1 2 3 選答案、點照片或文字可放大。<br>影片為 YouTube 嵌入播放，照片取自維基共享資源。<a id="bCred">照片與影片出處</a></div>
+ </section>
+ <section id="play" class="view">
+  <div id="bar"><button class="btn sm" id="bHome">◀ 目錄</button><div id="no"></div>
+   <div id="chips"><div class="chip">老照片</div><div class="chip">提示</div><div class="chip">三選一</div><div class="chip">答案</div></div></div>
+  <div id="pics"></div>
+  <div id="hint"><div class="lb">提示</div><div class="tx"></div></div>
+  <div id="foot"><button class="btn sm" id="bPrev">◀ 上一步</button><div id="tip"></div><div id="opts"></div><button class="btn pri" id="bNext"></button></div>
+  <div id="ans">
+   <div id="tv"><div id="vid"></div><div id="msg"></div></div><div id="vsrc"></div>
+   <div id="side"><div id="seal"></div><div id="song"></div><div id="ver"></div><div id="res"></div>
+    <div class="box" id="fact"><small>它的故事</small><div></div></div>
+    <div class="box" id="talk"><small>聊一聊</small><div></div></div></div>
+   <div id="abtn"><button class="btn sm" id="bBack">◀ 回照片</button><button class="btn gold" id="bRe">↻ 再看一次</button><button class="btn" id="bBig">⤢ 影片放大</button><span class="sp"></span><button class="btn sm" id="bEar">◀ 早 5 秒</button><span id="stv"></span><button class="btn sm" id="bLate">晚 5 秒 ▶</button><button class="btn pri" id="bNx">下一題 ▶</button></div>
+   <button class="btn sm" id="small">✕ 縮小影片</button>
+  </div>
+ </section>
+ <section id="cred" class="view"><button class="btn sm" id="bCb">◀ 回首頁</button><h2 class="serif">照片與影片出處</h2>
+  <p>影片皆為 YouTube 嵌入播放，著作權屬原權利人。照片取自維基共享資源（Wikimedia Commons），依各自的授權條款使用，以下列出作者、授權與原始頁面。</p><div id="cl"></div></section>
+ <div id="zoom"><span class="x">點一下關閉</span><img id="zi" alt=""><div id="zt"></div><div id="zn"></div></div>
+</div>
+<script>
+const DATA={"items": [{"t": "中華商場", "loc": "台北市・中華路", "yr": "1961－1992", "end": "1992 年拆除", "h": "沿著鐵路蓋的八棟三層樓商場，用「忠孝仁愛信義和平」來命名。", "o": ["中華商場", "光華商場", "建成圓環"], "a": 0, "fact": "1961 年落成，八棟連在一起，賣制服、唱片、電器，還有點心世界。1992 年因為鐵路地下化和蓋捷運而拆除。", "talk": "以前去中華商場買過什麼？還記得哪一家店？", "yt": "EK2smJQ1VWI", "st": 5, "len": 55, "vt": "華視新聞〈歷史上的今天〉1992 中華商場最後一夜", "im": ["p01_a.jpg", "p01_b.jpg", "p01_c.jpg"]}, {"t": "建成圓環", "loc": "台北市・南京西路與重慶北路口", "yr": "日治時期－2016", "end": "2016 年拆除", "h": "台北大稻埕旁邊，蓋成一圈的小吃攤，蚵仔煎、魯肉飯都很有名。", "o": ["建成圓環", "士林夜市", "龍山寺商場"], "a": 0, "fact": "日治時期就是熱鬧的小吃聚集地。後來改建成玻璃圓形建築，生意大不如前，2016 年底拆除，現在是一片綠地廣場。", "talk": "以前到圓環最愛吃哪一攤？", "yt": "oQBRcdDmWZE", "st": 5, "len": 60, "vt": "報時光 UDNtime〈臺北小吃一頁史 建成圓環的興衰〉", "im": ["p02_a.jpg", "p02_b.jpg", "p02_c.jpg"]}, {"t": "光華商場（橋下舊址）", "loc": "台北市・光華橋下", "yr": "1973－2006", "end": "2006 年拆除", "h": "蓋在陸橋底下的商場，早期賣舊書，後來是買電腦零件的地方。", "o": ["中華商場", "西門町萬年大樓", "光華商場（橋下舊址）"], "a": 2, "fact": "1973 年啟用，就在光華橋下。一開始是舊書攤，後來變成電子、電腦街。2006 年橋和商場一起拆除，店家搬到現在的光華數位新天地。", "talk": "第一台電腦、第一台隨身聽是在哪裡買的？", "yt": "INe1hAxFsBw", "st": 5, "len": 60, "vt": "Klein Weiss Lee〈2006 年 1 月 12 日舊光華商場拆除前八天〉", "im": ["p03_a.jpg", "p03_b.jpg", "p03_c.jpg"]}, {"t": "台鐵淡水線", "loc": "台北－淡水", "yr": "1901－1988", "end": "1988 年停駛", "h": "從台北開往海邊小鎮的火車，現在這條路線變成了捷運。", "o": ["新店線鐵路", "台鐵淡水線", "平溪線鐵路"], "a": 1, "fact": "1901 年通車，沿途經過圓山、士林、北投到淡水。1988 年 7 月開出最後一班車，原路線後來改建成捷運淡水線。", "talk": "有沒有坐過火車去淡水？去那裡做什麼？", "yt": "asj-OEZmD3I", "st": 3, "len": 58, "vt": "華視新聞〈歷史上的今天〉1988 北淡線最後列車", "im": ["p04_a.jpg", "p04_b.jpg", "p04_c.jpg"]}, {"t": "圓山動物園", "loc": "台北市・圓山", "yr": "日治時期－1986", "end": "1986 年搬家", "h": "在台北圓山的山坡上，大象林旺以前就住在這裡。", "o": ["新竹動物園", "高雄壽山動物園", "圓山動物園"], "a": 2, "fact": "日治時期就開園，是好幾代台北人的遠足回憶。1986 年動物們坐著卡車大搬家，搬到木柵的新動物園。", "talk": "小時候遠足去過動物園嗎？最想看哪一種動物？", "yt": "aPNFxbzphDY", "st": 5, "len": 60, "vt": "張哲生〈我小的時候都去圓山動物園和兒童樂園（1965）〉", "im": ["p05_a.jpg", "p05_b.jpg"]}, {"t": "中影文化城", "loc": "台北市・士林外雙溪", "yr": "1975－2006", "end": "2006 年停業", "h": "很多古裝戲、武俠片在這裡拍，裡面有古城門、古街道和蠟像館。", "o": ["台灣民俗村", "中影文化城", "小人國"], "a": 1, "fact": "1975 年開放參觀，是拍電影的片場，也是校外教學的熱門地點。2006 年暫停營業後，就沒有再對外開放。", "talk": "看過哪些古裝片、武俠片？最喜歡哪位明星？", "yt": "KQdRVGRQ9Q8", "st": 5, "len": 60, "vt": "Miquel Luciano〈中影文化城 1998〉", "im": ["p06_a.jpg", "p06_b.jpg", "p06_c.jpg"]}, {"t": "忠孝橋引道（北門高架橋）", "loc": "台北市・北門旁", "yr": "1980 年代－2016", "end": "2016 年拆除", "h": "一座高架橋緊貼著清朝留下來的城門，車子就從城門旁邊開過去。", "o": ["建國高架橋", "忠孝橋引道（北門高架橋）", "中山橋"], "a": 1, "fact": "高架橋把北門夾在中間將近四十年。2016 年春節期間只花了八天就拆完，北門終於重新露出完整的樣子。", "talk": "以前經過北門有注意過那座城門嗎？", "yt": "Z5RfDayuNMY", "st": 5, "len": 60, "vt": "西區門戶計畫〈2016 年 2 月 忠孝橋引道拆除〉", "im": ["p07_a.jpg", "p07_b.jpg", "p07_c.jpg"]}, {"t": "台南中國城", "loc": "台南市・中正路底", "yr": "1983－2016", "end": "2016 年拆除", "h": "台南運河旁邊的大型商場，屋頂是中國宮殿的樣子，裡面有戲院和冰宮。", "o": ["台南中國城", "台南沙卡里巴", "高雄地下街"], "a": 0, "fact": "1983 年開幕，是當年台南最熱鬧的地方，看電影、溜冰、逛街都在這裡。2016 年拆除，現在變成可以玩水的河樂廣場。", "talk": "年輕時約會、看電影都去哪裡？", "yt": "2cXf0Jbh51A", "st": 5, "len": 60, "vt": "民視新聞〈沒落多年風光不再 台南「中國城」拆除改建〉", "im": ["p08_a.jpg", "p08_b.jpg", "p08_c.jpg"]}, {"t": "中山橋（明治橋）", "loc": "台北市・圓山基隆河上", "yr": "日治時期－2002", "end": "2002 年拆除", "h": "跨過基隆河的拱橋，橋上有古典的石燈，過了橋就是圓山大飯店。", "o": ["台北橋", "碧潭吊橋", "中山橋（明治橋）"], "a": 2, "fact": "日治時期叫做明治橋，是通往臺灣神社的路，戰後改名中山橋。2002 年底因為防洪的理由拆除，橋身被切成一塊一塊保存。", "talk": "以前走過哪些印象很深的橋？", "yt": "M8ddfGhdBe8", "st": 5, "len": 60, "vt": "華視懷舊頻道〈歷史上的今天〉中山舊橋拆除", "im": ["p09_a.jpg", "p09_b.jpg", "p09_c.jpg"]}, {"t": "圓山兒童樂園", "loc": "台北市・圓山", "yr": "1934－2014", "end": "2014 年熄燈", "h": "在台北圓山，有摩天輪、旋轉木馬，還分成昨日世界、明日世界。", "o": ["大同水上樂園", "圓山兒童樂園", "六福村"], "a": 1, "fact": "1934 年就有兒童遊園地，正式名稱是臺北市立兒童育樂中心。2014 年底熄燈，遊樂設施搬到士林的兒童新樂園。", "talk": "帶小孩、孫子去過兒童樂園嗎？他們最愛玩什麼？", "yt": "XZhlPJDVMJk", "st": 5, "len": 60, "vt": "TVBS NEWS〈掰掰！圓山兒童樂園 14 日吹熄燈號〉", "im": ["p10_a.jpg", "p10_b.jpg", "p10_c.jpg"]}, {"t": "圓山保齡球館", "loc": "台北市・中山北路", "yr": "1966－2026", "end": "2026 年歇業", "h": "門口立著一支好大的保齡球瓶，就在圓山大飯店的山腳下。", "o": ["圓山保齡球館", "圓山大飯店", "台北市立棒球場"], "a": 0, "fact": "1966 年開幕，是保齡球最流行的年代大家約會、聯誼的地方。營業將近六十年，2026 年 6 月熄燈。", "talk": "年輕時打過保齡球嗎？還流行過哪些休閒活動？", "yt": "HnzVuCDDAZ0", "st": 5, "len": 60, "vt": "東森新聞〈圓山保齡球館關！見證一甲子興衰走入歷史〉", "im": ["p11_a.jpg", "p11_b.jpg", "p11_c.jpg"]}, {"t": "中山足球場", "loc": "台北市・圓山", "yr": "1989－2008", "end": "2008 年停用", "h": "在圓山的大型球場，除了踢球，很多歌星也在這裡開過演唱會。", "o": ["台北市立棒球場", "中山足球場", "中華體育館"], "a": 1, "fact": "1989 年啟用，可以坐兩萬人。2008 年停用，改成花博的展館，現在是花博公園的一部分。", "talk": "看過現場的球賽或演唱會嗎？是哪一場？", "yt": "h4T2gd8RnqU", "st": 5, "len": 60, "vt": "華視新聞〈昔日中山足球場 如今變身新創基地〉", "im": ["p12_a.jpg", "p12_b.jpg", "p12_c.jpg"]}, {"t": "悟智樂園", "loc": "台南市・土城", "yr": "1988－2000 年代", "end": "已歇業", "h": "台南的水上樂園，電視廣告一句「鬱卒的時候，來去……」紅遍全台。", "o": ["悟智樂園", "亞哥花園", "八仙樂園"], "a": 0, "fact": "1988 年開幕，蓋在鹿耳門聖母廟旁邊，有滑水道和雲霄飛車，電視廣告紅遍全台。2000 年代歇業，設施已經拆掉。", "talk": "還記得哪些以前的電視廣告台詞？", "yt": "QxbIBQc0xs8", "st": 0, "len": 45, "vt": "樂活站長 reesion〈悟智樂園廣告 1992–1993〉", "im": ["p13_a.jpg", "p13_b.jpg"]}, {"t": "亞哥花園", "loc": "台中市・大坑", "yr": "1981－2008", "end": "2008 年歇業", "h": "台中大坑山上的大花園，晚上有跟著音樂跳舞的水舞表演。", "o": ["東山樂園", "九族文化村", "亞哥花園"], "a": 2, "fact": "1981 年開幕，是很多人畢業旅行、蜜月旅行的景點，水舞和歐式花園最有名。九二一地震後遊客減少，2008 年歇業。", "talk": "畢業旅行、蜜月旅行去過哪些地方？", "yt": "xtwzP1lBkFY", "st": 5, "len": 60, "vt": "三立新聞〈那些年全台瘋樂園 亞哥花園屹立 27 年〉", "im": ["p14_a.jpg", "p14_b.jpg"]}, {"t": "亞洲樂園", "loc": "桃園・石門水庫旁", "yr": "1978－1998", "end": "1998 年歇業", "h": "在石門水庫旁邊的遊樂園，可以坐纜車到水庫的壩頂。（照片是園內用的代幣）", "o": ["大同水上樂園", "卡多里樂園", "亞洲樂園"], "a": 2, "fact": "1978 年開幕，號稱亞洲第一座大型機械式遊樂園，有雲霄飛車、纜車和旅館。1998 年歇業。", "talk": "去石門水庫玩過嗎？吃過活魚幾吃？", "yt": "858XhJd24zM", "st": 20, "len": 60, "vt": "小牛講正經〈40 年前全台最刺激的遊樂園【亞洲樂園】〉", "im": ["p15_a.jpg", "p15_b.jpg"]}], "cred": [{"n": 1, "u": "https://commons.wikimedia.org/wiki/File:%E4%B8%AD%E8%8F%AF%E5%95%86%E5%A0%B4%E8%90%BD%E6%88%90%E5%95%9F%E7%94%A8%E5%85%B8%E7%A6%AE.jpg", "a": "行政院新聞局", "l": "Public domain"}, {"n": 1, "u": "https://commons.wikimedia.org/wiki/File:%E4%B8%AD%E8%8F%AF%E5%95%86%E5%A0%B4%E3%80%8C%E4%BF%A1%E3%80%8D%E6%A3%9F%E4%B8%80%E6%A8%93%E7%9A%84%E6%99%AF%E8%A7%80.jpg", "a": "行政院新聞局", "l": "Public domain"}, {"n": 1, "u": "https://commons.wikimedia.org/wiki/File:%E8%87%BA%E5%8C%97%E5%B8%82%E4%B8%AD%E8%8F%AF%E5%95%86%E5%A0%B4%E5%A4%9C%E6%99%AF.jpg", "a": "​行政院新聞局", "l": "CC BY 3.0"}, {"n": 2, "u": "https://commons.wikimedia.org/wiki/File:Street_food_at_Kensei-ch%C5%8D_roundabout_1938-1942_01.jpg", "a": "李火增", "l": "Public domain"}, {"n": 2, "u": "https://commons.wikimedia.org/wiki/File:Children_at_food_stands_in_Kensei-ch%C5%8D_roundabout_1938-1942.jpg", "a": "李火增", "l": "Public domain"}, {"n": 2, "u": "https://commons.wikimedia.org/wiki/File:Rebuilt_structure_of_Chien_Cheng_Rotary_20070809.jpg", "a": "Taiwan Junior", "l": "CC BY 3.0"}, {"n": 3, "u": "https://commons.wikimedia.org/wiki/File:Guang_Hua_Market_Retailers_Club_Office_20060114_1.jpg", "a": "MiNe", "l": "CC BY 2.0"}, {"n": 3, "u": "https://commons.wikimedia.org/wiki/File:2006-01-14_Manga_books_for_sale_at_Guang_Hua_Market.jpg", "a": "MiNe", "l": "CC BY 2.0"}, {"n": 3, "u": "https://commons.wikimedia.org/wiki/File:Former_place_of_Guanghua_Bridge_20060204.jpg", "a": "Kamakura", "l": "CC BY-SA 3.0"}, {"n": 4, "u": "https://commons.wikimedia.org/wiki/File:Tamsui_Line_Train_passed_by.jpg", "a": "李釣綸", "l": "Public domain"}, {"n": 4, "u": "https://commons.wikimedia.org/wiki/File:People_at_the_platform_on_Tamsui_Line.jpg", "a": "李火增", "l": "Public domain"}, {"n": 4, "u": "https://commons.wikimedia.org/wiki/File:Taipei_-_View_from_Grand_Hotel_3450261408_ac42967072_o.jpg", "a": "Roger W from Sarasota, Florida, U.S.A.", "l": "CC BY-SA 2.0"}, {"n": 5, "u": "https://commons.wikimedia.org/wiki/File:Taihoku_Zoo_1930s.jpg", "a": "臺北市役所", "l": "Public domain"}, {"n": 5, "u": "https://commons.wikimedia.org/wiki/File:Taihoku_Zoo_1940s.jpg", "a": "台北動物園", "l": "Public domain"}, {"n": 6, "u": "https://commons.wikimedia.org/wiki/File:Chinese_Culture_and_Movie_Center_Taipei4.jpg", "a": "Peter Bronski", "l": "Public domain"}, {"n": 6, "u": "https://commons.wikimedia.org/wiki/File:Chinese_Culture_and_Movie_Center_Taipei3.jpg", "a": "Peter Bronski", "l": "Public domain"}, {"n": 6, "u": "https://commons.wikimedia.org/wiki/File:Colorful_paifang_of_Chinese_Culture_and_Movie_Center.jpg", "a": "Solomon203", "l": "CC BY-SA 3.0"}, {"n": 7, "u": "https://commons.wikimedia.org/wiki/File:%E5%BF%A0%E5%AD%9D%E6%A9%8B%E5%BC%95%E9%81%93%E6%8B%86%E9%99%A4%E5%89%8D.jpg", "a": "李家宇", "l": "CC BY-SA 4.0"}, {"n": 7, "u": "https://commons.wikimedia.org/wiki/File:Zhongxiao_Bridge_Beimen_Connection_Ramp_20160128b.jpg", "a": "玄史生", "l": "CC BY-SA 4.0"}, {"n": 7, "u": "https://commons.wikimedia.org/wiki/File:Zhongxiao_Bridge_Connection_Ramp_Scrapping_20160209-049.JPG", "a": "玄史生", "l": "CC0"}, {"n": 8, "u": "https://commons.wikimedia.org/wiki/File:Tainan_China_Town_20090831.jpg", "a": "knack", "l": "CC BY-SA 4.0"}, {"n": 8, "u": "https://commons.wikimedia.org/wiki/File:%E6%87%B8%E6%8E%9B%E6%8A%97%E8%AD%B0%E5%B8%83%E6%A2%9D%E7%9A%84%E5%8F%B0%E5%8D%97%E4%B8%AD%E5%9C%8B%E5%9F%8E.JPG", "a": "Outlookxp", "l": "CC BY-SA 4.0"}, {"n": 8, "u": "https://commons.wikimedia.org/wiki/File:%E8%87%BA%E5%8D%97%E4%B8%AD%E5%9C%8B%E5%9F%8E_(2016).JPG", "a": "Pbdragonwang", "l": "CC BY-SA 4.0"}, {"n": 9, "u": "https://commons.wikimedia.org/wiki/File:%E5%AE%98%E5%B9%A3%E5%A4%A7%E7%A4%BE%E8%87%BA%E7%81%A3%E7%A5%9E%E7%A4%BE%E5%8F%83%E9%81%93%E5%89%8D%E6%98%8E%E6%B2%BB%E6%A9%8B.jpg", "a": "openmuseum.tw", "l": "Public domain"}, {"n": 9, "u": "https://commons.wikimedia.org/wiki/File:%E4%B8%AD%E5%B1%B1%E6%A9%8B.jpg", "a": "林高志", "l": "CC BY-SA 4.0"}, {"n": 9, "u": "https://commons.wikimedia.org/wiki/File:View_of_main_road_to_Taiwan_Grand_Shrine.jpg", "a": "Unknown authorUnknown author", "l": "Public domain"}, {"n": 10, "u": "https://commons.wikimedia.org/wiki/File:Taipei_Children%27s_Recreation_Center_carousel_20140717.jpg", "a": "Stanisho168", "l": "CC BY-SA 4.0"}, {"n": 10, "u": "https://commons.wikimedia.org/wiki/File:Taipei_Children%27s_Recreation_Center_ferris_wheel_20140717.jpg", "a": "Stanisho168", "l": "CC BY-SA 4.0"}, {"n": 10, "u": "https://commons.wikimedia.org/wiki/File:Folk_Arts_World_sign,_Taipei_Children%27s_Recreation_Center_20140717.jpg", "a": "Stanisho168", "l": "CC BY-SA 4.0"}, {"n": 11, "u": "https://commons.wikimedia.org/wiki/File:Yuanshan_Sports_Complex_sign_20190414.jpg", "a": "yc ku", "l": "CC BY 2.0"}, {"n": 11, "u": "https://commons.wikimedia.org/wiki/File:Yuanshan_Sports_Complex_20210131.jpg", "a": "Solomon203", "l": "CC BY-SA 4.0"}, {"n": 11, "u": "https://commons.wikimedia.org/wiki/File:%E5%9C%93%E5%B1%B1%E4%BF%9D%E9%BD%A1%E7%90%83%E9%A4%A8%E4%B8%80%E6%99%AF.jpg", "a": "Outlookxp", "l": "CC BY 4.0"}, {"n": 12, "u": "https://commons.wikimedia.org/wiki/File:Inside_the_Zhongshan_Soccer_Stadium.jpg", "a": "Scchiang", "l": "CC BY-SA 3.0"}, {"n": 12, "u": "https://commons.wikimedia.org/wiki/File:%E5%8F%B0%E5%8C%97%E5%B8%82%E4%B8%AD%E5%B1%B1%E8%B6%B3%E7%90%83%E5%A0%B4_-_panoramio.jpg", "a": "Tianmu peter", "l": "CC BY 3.0"}, {"n": 12, "u": "https://commons.wikimedia.org/wiki/File:%E4%B8%AD%E5%B1%B1%E8%B6%B3%E7%90%83%E5%A0%B4-2006_0816_060355.jpg", "a": "Lordcolus", "l": "CC BY 2.0"}, {"n": 13, "u": "https://commons.wikimedia.org/wiki/File:%E6%82%9F%E6%99%BA%E6%A8%82%E5%9C%9201.jpg", "a": "Pbdragonwang", "l": "CC BY-SA 3.0"}, {"n": 13, "u": "https://commons.wikimedia.org/wiki/File:%E6%82%9F%E6%99%BA%E6%A8%82%E5%9C%92%E8%88%8A%E5%9D%80.jpg", "a": "Pbdragonwang", "l": "CC BY-SA 4.0"}, {"n": 14, "u": "https://commons.wikimedia.org/wiki/File:Taichung%27s_Abanadoned_Theme_Park_Encore_Garden_(%E4%BA%9E%E5%93%A5%E8%8A%B1%E5%9C%92).jpg", "a": "Alexander Synaptic", "l": "CC BY-SA 2.0"}, {"n": 14, "u": "https://commons.wikimedia.org/wiki/File:20260906_140035_Encore_Garden_Front_Gate.jpg", "a": "Saimmx", "l": "CC0"}, {"n": 15, "u": "https://commons.wikimedia.org/wiki/File:%E4%BA%9E%E6%B4%B2%E6%A8%82%E5%9C%92%E4%BB%A3%E7%94%A8%E5%B9%A3%E8%83%8C%E9%9D%A2.jpg", "a": "Honmingjun", "l": "CC BY-SA 4.0"}, {"n": 15, "u": "https://commons.wikimedia.org/wiki/File:%E4%BA%9E%E6%B4%B2%E6%A8%82%E5%9C%92%E4%BB%A3%E7%94%A8%E5%B9%A3%E6%AD%A3%E9%9D%A2.jpg", "a": "Honmingjun", "l": "CC BY-SA 4.0"}]};const S=DATA.items,K="lostplaces.";
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const stage=$("#stage");let SC=1;
+function fit(){SC=Math.min(innerWidth/1600,innerHeight/900);stage.style.transform=`scale(${SC}) translate(-50%,-50%)`}
+addEventListener("resize",fit);fit();
+let done=new Set(JSON.parse(localStorage.getItem(K+"done")||"[]")),cur=+(localStorage.getItem(K+"cur")||0),step=1,pick=-1;
+function save(){localStorage.setItem(K+"done",JSON.stringify([...done]));localStorage.setItem(K+"cur",cur)}
+function show(v){$$(".view").forEach(x=>x.classList.toggle("on",x.id===v))}
+function fitText(el,max,min){let f=max;el.style.fontSize=f+"px";while(f>min&&(el.scrollHeight>el.clientHeight+1||el.scrollWidth>el.clientWidth+1)){f-=2;el.style.fontSize=f+"px"}}
+function home(){kill();stage.classList.remove("big");show("home");const g=$("#grid");g.innerHTML="";
+ S.forEach((a,i)=>{const b=document.createElement("button"),d=done.has(i);b.className="tile"+(d?"":" q");b.innerHTML=d?`<img src="img/${a.im[0]}" alt=""><span>${i+1}</span><small>${a.t}</small>`:(i+1);b.onclick=()=>open(i);g.appendChild(b)});
+ $("#bGo").textContent=done.size&&done.size<S.length?"▶ 接著猜第 "+(nextUndone()+1)+" 題":"▶ 開始"}
+function nextUndone(){for(let i=0;i<S.length;i++)if(!done.has(i))return i;return 0}
+$("#bGo").onclick=()=>open(nextUndone());
+$("#bReset").onclick=()=>{done.clear();cur=0;save();home()};
+$("#bHome").onclick=home;$("#bCred").onclick=()=>{show("cred");$("#cl").innerHTML=DATA.cred.map(c=>`<div>第 ${c.n} 題｜<a href="${c.u}" target="_blank" rel="noopener">${c.a}</a>｜${c.l}</div>`).join("")};$("#bCb").onclick=home;
+function open(i){cur=i;step=1;pick=-1;save();kill();show("play");render();prep(S[cur])}
+function render(){const a=S[cur];$("#play").classList.toggle("rev",step===4);stage.classList.remove("big");
+ $("#no").innerHTML=`第 <span>${cur+1}</span> 題 <small style="font-size:28px;color:var(--ink2)">／共 ${S.length} 題　這是哪裡？</small>`;
+ $$(".chip").forEach((c,i)=>{c.classList.toggle("on",i+1<step);c.classList.toggle("now",i+1===step)});
+ const p=$("#pics");if(p.dataset.k!==String(cur)){p.dataset.k=cur;p.innerHTML=a.im.map((f,i)=>`<div class="pic" data-i="${i}"><img src="img/${f}" alt="老照片 ${i+1}"><i>${i+1}</i></div>`).join("");$$(".pic").forEach(d=>d.onclick=()=>zoomImg(+d.dataset.i))}
+ const h=$("#hint"),t=h.querySelector(".tx");h.classList.toggle("wait",step<2);t.textContent=step>=2?a.h:"猜不出來？按「給我提示」";if(step>=2)fitText(t,48,26);else t.style.fontSize="";
+ const o=$("#opts"),tip=$("#tip");
+ if(step===3){tip.style.display="none";o.style.display="flex";o.innerHTML=a.o.map((x,i)=>`<button class="opt${pick===i?" sel":""}" data-i="${i}"><b>${i+1}</b><span>${x}</span></button>`).join("");
+  $$(".opt").forEach(b=>{b.onclick=()=>{pick=+b.dataset.i;render()};const s=b.querySelector("span");let f=36;while(f>22&&s.scrollWidth>s.clientWidth){f-=2;b.style.fontSize=f+"px"}})}
+ else{o.style.display="none";tip.style.display="block";tip.textContent=["","點照片可以放大看仔細","還是猜不到？給你三個選項","",""][step]}
+ $("#bPrev").style.visibility=step>1?"visible":"hidden";
+ $("#bNext").textContent=["","給我提示 ▶","給三個選項 ▶","公布答案 ▶"][step]||"";
+ if(step===4){$("#song").textContent=a.t;fitText($("#song"),100,44);$("#seal").textContent=a.end;$("#ver").textContent=a.loc+"｜"+a.yr;
+  $("#res").textContent=pick<0?"":pick===a.a?"答對了！就是第 "+(a.a+1)+" 個":"答案是第 "+(a.a+1)+" 個";
+  $("#fact div").textContent=a.fact;fitText($("#fact div"),34,20);$("#talk div").textContent=a.talk;fitText($("#talk div"),34,20);
+  $("#vsrc").textContent="影片："+a.vt;$("#bNx").textContent=cur===S.length-1?"回目錄 ▶":"下一題 ▶";$("#msg").style.display="none";stv()}}
+function go(d){if(!$("#play").classList.contains("on"))return;
+ if(d>0){if(step<3){step++;render()}else if(step===3){step=4;done.add(cur);save();render();playClip()}else next()}
+ else{if(step===4){try{yp&&yp.pauseVideo()}catch(e){}clearInterval(tm);step=3;render()}else if(step>1){step--;render()}}}
+function next(){if(cur===S.length-1)home();else open(cur+1)}
+$("#bNext").onclick=()=>go(1);$("#bPrev").onclick=$("#bBack").onclick=()=>go(-1);$("#bNx").onclick=next;
+let off=JSON.parse(localStorage.getItem(K+'off')||'{}');const ST=i=>Math.max(0,S[i].st+(off[S[i].yt]||0));
+function stv(){const m=ST(cur);$('#stv').textContent='起播 '+Math.floor(m/60)+':'+String(m%60).padStart(2,'0')}
+function shift(d){if(step!==4)return;const a=S[cur];off[a.yt]=(off[a.yt]||0)+d;if(ST(cur)===0)off[a.yt]=-a.st;localStorage.setItem(K+'off',JSON.stringify(off));stv();playClip()}
+let ytReady=null,yp=null,ypId="",ypOK=0,pend=null,tm=0,sk=0,wd=0;
+function api(){return ytReady||(ytReady=new Promise((res,rej)=>{window.onYouTubeIframeAPIReady=()=>res();const t=document.createElement("script");t.src="https://www.youtube.com/iframe_api";t.onerror=()=>{ytReady=null;rej()};document.head.appendChild(t)}))}
+setTimeout(()=>api().catch(()=>{}),300);
+function kill(){clearInterval(tm);clearTimeout(wd);pend=null;if(yp){try{yp.destroy()}catch(e){}}yp=null;ypOK=0;ypId="";$("#vid").innerHTML=""}
+function note(t){$("#msg").style.display="block";$("#msg").textContent=t}
+function prep(a){if(yp&&ypId===a.yt)return;kill();ypId=a.yt;api().then(()=>{if(ypId!==a.yt||yp)return;$("#vid").innerHTML="<div></div>";
+ yp=new YT.Player($("#vid").firstChild,{videoId:a.yt,width:"100%",height:"100%",playerVars:{start:ST(cur),controls:1,rel:0,playsinline:1},events:{
+  onReady:()=>{ypOK=1;if(pend){const g=pend;pend=null;g()}},
+  onError:()=>note("這支影片放不出來，請按「下一題」")}})}).catch(()=>{ypId="";note("連不上 YouTube，請檢查網路")})}
+function playClip(){const a=S[cur];
+ const run=()=>{try{yp.unMute();yp.setVolume(100)}catch(e){}sk=Date.now();const t0=ST(cur);yp.seekTo(t0,true);yp.playVideo();clearInterval(tm);clearTimeout(wd);
+  wd=setTimeout(()=>{if(!yp||!yp.getPlayerState||step!==4)return;const ps=yp.getPlayerState();if(ps!==1&&ps!==3)note("▶ 沒有自動播放？請點一下影片中間的播放鈕")},3000);
+  tm=setInterval(()=>{if(!yp||!yp.getCurrentTime||Date.now()-sk<2000)return;if(yp.getCurrentTime()>=t0+a.len){yp.pauseVideo();clearInterval(tm)}},250)};
+ if(yp&&ypOK)run();else{pend=run;prep(a)}}
+$("#bRe").onclick=()=>{if(step===4){$("#msg").style.display="none";playClip()}};
+$("#bEar").onclick=()=>shift(-5);$("#bLate").onclick=()=>shift(5);$("#bBig").onclick=()=>stage.classList.add("big");$("#small").onclick=()=>stage.classList.remove("big");
+let zi=-1;
+function zoomImg(i){const a=S[cur];zi=i;$("#zi").src="img/"+a.im[i];$("#zi").style.display="block";$("#zt").style.display="none";$("#zn").textContent=`照片 ${i+1} ／ ${a.im.length}　← → 換下一張`;$("#zoom").classList.add("on")}
+function zoomTxt(t){zi=-1;$("#zi").style.display="none";const z=$("#zt");z.style.display="flex";z.textContent=t;$("#zn").textContent="";$("#zoom").classList.add("on");fitText(z,110,40)}
+function zoomOff(){$("#zoom").classList.remove("on")}
+$("#zoom").onclick=zoomOff;
+$("#hint").onclick=()=>step>=2&&zoomTxt(S[cur].h);$("#fact").onclick=()=>zoomTxt(S[cur].fact);$("#talk").onclick=()=>zoomTxt(S[cur].talk);
+addEventListener("keydown",e=>{const z=$("#zoom").classList.contains("on");
+ if(z){if(zi>=0&&(e.key==="ArrowRight"||e.key==="ArrowLeft")){const n=S[cur].im.length;zoomImg((zi+(e.key==="ArrowRight"?1:n-1))%n)}else zoomOff();e.preventDefault();return}
+ if(!$("#play").classList.contains("on")){if($("#home").classList.contains("on")&&(e.key===" "||e.key==="Enter")){e.preventDefault();open(nextUndone())}return}
+ if(e.key===" "||e.key==="ArrowRight"||e.key==="Enter"){e.preventDefault();go(1)}
+ else if(e.key==="ArrowLeft"){e.preventDefault();go(-1)}
+ else if(e.key==="Escape"){if(stage.classList.contains("big"))stage.classList.remove("big");else home()}
+ else if(step===3&&"123".includes(e.key)){pick=+e.key-1;render()}
+ else if(step===4&&(e.key==="r"||e.key==="R"))playClip()
+ else if(step===4&&e.key==="[")shift(-5)
+ else if(step===4&&e.key==="]")shift(5)
+ else if(step===4&&(e.key==="f"||e.key==="F"))stage.classList.toggle("big")});
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{if($("#play").classList.contains("on"))render()});
+home();
+</script></body></html>
